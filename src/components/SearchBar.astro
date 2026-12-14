@@ -1,4 +1,6 @@
 ---
+import { CATEGORY_LABELS } from '../utils/projects';
+
 export interface Props {
   tags: string[];
   categories: string[];
@@ -8,15 +10,6 @@ export interface Props {
 
 const { tags, categories } = Astro.props;
 const sortedTags = [...tags].sort((a, b) => a.localeCompare(b, 'es'));
-
-const categoryLabels: Record<string, string> = {
-  artesanal: 'Artesanal',
-  profesional: 'Profesional',
-  personal: 'Personal',
-  cliente: 'Cliente',
-  universitario: 'Universitario',
-  prototipo: 'Prototipo',
-};
 ---
 
 <div class="space-y-4" id="project-filters">
@@ -49,7 +42,7 @@ const categoryLabels: Record<string, string> = {
         data-filter={cat}
         aria-pressed="false"
       >
-        {categoryLabels[cat] || cat}
+        {CATEGORY_LABELS[cat] || cat}
       </button>
     ))}
   </div>
@@ -103,6 +96,7 @@ const categoryLabels: Record<string, string> = {
     function filterProjects() {
       projectCards.forEach((card) => {
         const cat = card.dataset.category || '';
+        const fabrication = (card.dataset.fabrication || '').toLowerCase();
         const tags = (card.dataset.tags || '').toLowerCase();
         const technologies = (card.dataset.technologies || '').toLowerCase();
         const software = (card.dataset.software || '').toLowerCase();
@@ -122,6 +116,7 @@ const categoryLabels: Record<string, string> = {
           technologies.includes(query) ||
           software.includes(query) ||
           microcontroller.includes(query) ||
+          fabrication.includes(query) ||
           client.includes(query);
 
         if (matchesCategory && matchesTag && matchesSearch) {

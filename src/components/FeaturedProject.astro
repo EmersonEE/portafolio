@@ -1,6 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import {
+  CATEGORY_LABELS,
+  getFeaturedImage,
+  getKicadViews,
+  getGalleryImages,
+} from '../utils/projects';
 
 export interface Props {
   project: CollectionEntry<'proyectos'>;
@@ -9,15 +15,11 @@ export interface Props {
 const { project } = Astro.props;
 const { data } = project;
 const baseUrl = import.meta.env.BASE_URL;
-
-const categoryLabels: Record<string, string> = {
-  artesanal: 'Artesanal',
-  profesional: 'Profesional',
-  personal: 'Personal',
-  cliente: 'Cliente',
-  universitario: 'Universitario',
-  prototipo: 'Prototipo',
-};
+const featuredImage = getFeaturedImage(project);
+const previewImages = [
+  ...getKicadViews(project).map((v) => ({ src: v.src, alt: v.alt })),
+  ...getGalleryImages(project).map((g) => ({ src: g.src, alt: g.alt })),
+].slice(0, 4);
 ---
 
 <section class="container-wide py-16 sm:py-20">
@@ -48,22 +50,24 @@ const categoryLabels: Record<string, string> = {
         class="group block rounded-3xl overflow-hidden bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 shadow-md hover:shadow-xl transition-all duration-500"
       >
         <div class="relative aspect-[4/3] overflow-hidden">
-          <Image
-            src={data.featuredImage}
-            alt={data.title}
-            width={800}
-            height={600}
-            class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
-          />
+          {featuredImage && (
+            <Image
+              src={featuredImage}
+              alt={data.title}
+              width={800}
+              height={600}
+              class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+            />
+          )}
           <div class="absolute top-4 left-4">
-            <span class={`badge-${data.category}`}>{categoryLabels[data.category] || data.category}</span>
+            <span class={`badge-${data.category}`}>{CATEGORY_LABELS[data.category] || data.category}</span>
           </div>
         </div>
       </a>
 
-      {data.images && data.images.length > 0 && (
+      {previewImages.length > 0 && (
         <div class="grid grid-cols-4 gap-3 mt-4" id="featured-gallery">
-          {data.images.slice(0, 4).map((img) => (
+          {previewImages.map((img) => (
             <a
               href={img.src.src}
               class="group block rounded-xl overflow-hidden bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700"

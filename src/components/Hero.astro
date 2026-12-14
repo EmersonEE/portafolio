@@ -8,9 +8,10 @@ export interface Props {
   featuredSlug: string;
   featuredSoftware?: string;
   featuredLayers?: number;
+  totalProjects?: number;
 }
 
-const { featuredImage, featuredTitle, featuredSlug, featuredSoftware = 'KiCad', featuredLayers = 2 } = Astro.props;
+const { featuredImage, featuredTitle, featuredSlug, featuredSoftware = 'KiCad', featuredLayers = 2, totalProjects = 24 } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
 ---
 
@@ -62,7 +63,7 @@ const baseUrl = import.meta.env.BASE_URL;
         </h1>
 
         <p class="text-lg sm:text-xl text-surface-600 dark:text-surface-300 leading-relaxed max-w-2xl mb-8">
-          Más de 20 proyectos documentados. Desde PCBs artesanales hasta
+          {totalProjects} proyectos documentados. Desde PCBs artesanales hasta
           fabricación profesional. Cada placa cuenta una historia de ingeniería,
           precisión y dedicación.
         </p>
@@ -104,7 +105,7 @@ const baseUrl = import.meta.env.BASE_URL;
             </div>
           </div>
           <div>
-            <p class="text-sm font-semibold text-surface-900 dark:text-white">+20 Proyectos Completados</p>
+            <p class="text-sm font-semibold text-surface-900 dark:text-white">{totalProjects} Proyectos Completados</p>
             <p class="text-sm text-surface-500 dark:text-surface-400">Artesanales y profesionales</p>
           </div>
         </div>

@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const projectCount = (await getCollection('proyectos', ({ data }) => !data.draft)).length;
 
 const skills = [
   { name: 'KiCad', level: 95 },
@@ -67,8 +70,8 @@ const skills = [
           <p>
             Soy ingeniero electrónico con experiencia en diseño y fabricación de
             circuitos impresos. Mi pasión por la electrónica comenzó en el
-            laboratorio de la universidad y desde entonces he completado más de
-            20 proyectos, desde simples placas de desarrollo hasta sistemas
+            laboratorio de la universidad y desde entonces he completado {projectCount}
+            proyectos, desde simples placas de desarrollo hasta sistemas
             embebidos complejos.
           </p>
           <p>

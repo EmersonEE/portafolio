@@ -11,7 +11,27 @@
           "type": "string"
         },
         "date": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "integer",
+                  "format": "unix-time"
+                }
+              ]
+            }
+          ]
         },
         "category": {
           "type": "string",
@@ -24,6 +44,14 @@
             "prototipo"
           ]
         },
+        "fabrication": {
+          "type": "string",
+          "enum": [
+            "artesanal",
+            "profesional",
+            "hibrido"
+          ]
+        },
         "status": {
           "type": "string",
           "enum": [
@@ -32,7 +60,16 @@
             "pausado"
           ]
         },
+        "featured": {
+          "type": "boolean"
+        },
+        "draft": {
+          "type": "boolean"
+        },
         "client": {
+          "type": "string"
+        },
+        "kicad_path": {
           "type": "string"
         },
         "featuredImage": {
@@ -51,6 +88,15 @@
               "type": "string"
             },
             "microcontroller": {
+              "type": "string"
+            },
+            "dimensions": {
+              "type": "string"
+            },
+            "finish": {
+              "type": "string"
+            },
+            "thickness": {
               "type": "string"
             }
           },
@@ -71,6 +117,67 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "kicad": {
+          "type": "object",
+          "properties": {
+            "schematic": {
+              "type": "string"
+            },
+            "pcbTop": {
+              "type": "string"
+            },
+            "pcbBottom": {
+              "type": "string"
+            },
+            "pcbAllLayers": {
+              "type": "string"
+            },
+            "overlay": {
+              "type": "string"
+            },
+            "render3d": {
+              "type": "string"
+            },
+            "render3dAlt": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "realPhotos": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string"
+                  },
+                  "alt": {
+                    "type": "string"
+                  },
+                  "phase": {
+                    "type": "string",
+                    "enum": [
+                      "fabricacion",
+                      "pruebas",
+                      "final"
+                    ],
+                    "default": "final"
+                  }
+                },
+                "required": [
+                  "src"
+                ],
+                "additionalProperties": false
+              }
+            ]
           }
         },
         "images": {
@@ -100,7 +207,8 @@
               "phase"
             ],
             "additionalProperties": false
-          }
+          },
+          "default": []
         },
         "challenges": {
           "type": "string"
@@ -114,6 +222,28 @@
         "objective": {
           "type": "string"
         },
+        "links": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string",
+              "format": "uri"
+            },
+            "schematicPdf": {
+              "type": "string",
+              "format": "uri"
+            },
+            "gerbers": {
+              "type": "string",
+              "format": "uri"
+            },
+            "video": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
         "beforeAfter": {
           "type": "object",
           "properties": {
@@ -121,6 +251,12 @@
               "type": "string"
             },
             "after": {
+              "type": "string"
+            },
+            "beforeLabel": {
+              "type": "string"
+            },
+            "afterLabel": {
               "type": "string"
             },
             "label": {
@@ -143,11 +279,9 @@
         "date",
         "category",
         "status",
-        "featuredImage",
         "specifications",
         "technologies",
-        "tags",
-        "images"
+        "tags"
       ],
       "additionalProperties": false
     }
