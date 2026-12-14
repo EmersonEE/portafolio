@@ -1,6 +1,6 @@
 ---
-title: Contador +1 +2 +3
-description: Se tienen 3 botones cada uno suma un distinto marcador desde +1 a +3 puntos
+title: Marcador Electrónico +1 +2 +3
+description: Marcador digital con tres pulsadores para sumar +1, +2 o +3 puntos mediante temporizadores NE555, contadores CD4017, lógica TTL (74LS90/74LS47) y doble display de 7 segmentos.
 date: 2026-12-13
 category: cliente
 fabrication: artesanal
@@ -11,17 +11,21 @@ specifications:
   layers: 1
   type: FR-4
   software: KiCad
-  microcontroller: ULN2803
+  microcontroller: Lógica TTL / CMOS
 technologies:
 - KiCad
-- PWM
-- '555'
-- Compuertas
+- NE555
+- CD4017
+- 74LS90
+- 74LS47
+- Compuertas TTL
 tags:
 - KiCad
-- '555'
+- NE555
 - TTL
 - CD4017
+- Electrónica Digital
+- Artesanal
 kicad:
   render3dAlt: ./kicad/3d-alt.png
   render3d: ./kicad/3d.png
@@ -48,4 +52,13 @@ realPhotos:
 - ./fotos/16-2026-10-28-14-10-55-338.jpg
 - ./fotos/17-2026-10-28-20-23-46-806.jpg
 - ./fotos/18-2026-10-29-19-33-37-592.jpg
+objective: Implementar un marcador deportivo de dos dígitos capaz de incrementar en 1, 2 o 3 unidades por cada pulsación usando electrónica digital discreta sin microcontrolador.
+challenges: Generar ráfagas exactas de 1, 2 o 3 pulsos de reloj sin rebotes mecánicos ni colisiones al contar en cascada entre unidades y decenas.
+solutions: Se emplearon temporizadores `NE555P` para acondicionamiento y oscilación junto con dos contadores secuenciales `CD4017` que detienen el tren de pulsos tras alcanzar el conteo deseado (2 o 3), sumando sus salidas mediante compuertas OR `74LS32` hacia la etapa `74LS90` + `74LS47`.
 ---
+
+## Bloques del diseño
+
+- **Generadores de pulsos (+1, +2, +3):** Etapas monoestables/astables con `NE555P` y contadores `CD4017` (`U1`, `U4`) con auto-reset vía compuertas `74LS32` y `74LS04`.
+- **Conteo y decodificación:** Dos contadores BCD `74LS90` en cascada (`U6`, `U13`) y decodificadores `74LS47` (`U12`, `U14`).
+- **Visualización:** Dos displays de 7 segmentos de ánodo común `LTS-6960HR` con pulsador de reinicio (`SW4`).
