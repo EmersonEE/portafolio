@@ -21,9 +21,6 @@ tags:
   - "Automotriz"
   - "Cliente"
 images:
-  - src: "../../assets/images/proyectos/inyectores/schematic.png"
-    alt: "Esquemático del controlador"
-    phase: "diseno"
   - src: "../../assets/images/proyectos/inyectores/top-layers.png"
     alt: "Capa superior del PCB"
     phase: "diseno"

@@ -25,7 +25,6 @@ tags:
 kicad:
   render3dAlt: ./kicad/3d-alt.png
   render3d: ./kicad/3d.png
-  schematic: ./kicad/esquematico.png
   overlay: ./kicad/overlay.png
   pcbTop: ./kicad/pcb-top.png
   pcbBottom: ./kicad/pcb-bottom.png
